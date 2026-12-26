@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { mockAccounts } from "@/lib/mock-accounts";
+import { scoredAccounts } from "@/lib/scoring";
 import {
   Table,
   TableBody,
@@ -30,7 +30,7 @@ export function AccountsTable() {
     }
   }
 
-  const sorted = [...mockAccounts].sort((a, b) => {
+  const sorted = [...scoredAccounts].sort((a, b) => {
     const av = a[sortKey];
     const bv = b[sortKey];
 

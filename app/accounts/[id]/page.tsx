@@ -1,12 +1,10 @@
-// app/accounts/[id]/page.tsx
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { mockAccounts } from "@/lib/mock-accounts";
+import { scoredAccounts } from "@/lib/scoring";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DraftEmailButton } from "@/components/draft-email-button";
 
-// Разрешаем блокировку маршрута, т.к. читаем params
 export const instant = false;
 
 export default async function AccountPage({
@@ -15,7 +13,7 @@ export default async function AccountPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const account = mockAccounts.find((a) => a.id === id);
+  const account = scoredAccounts.find((a) => a.id === id);
 
   if (!account) notFound();
 
